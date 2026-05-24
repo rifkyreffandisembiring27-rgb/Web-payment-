@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kyyz.Store | Bayar Mudah & Cepat</title>
+    <!-- Google Fonts: Poppins modern dan clean -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (gratis, ikon keren) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0B1120 0%, #111827 100%);
+            font-family: 'Inter', sans-serif;
+            padding: 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* efek background grid modern */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 20% 30%, rgba(59,130,246,0.08) 2px, transparent 2px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        /* container utama */
+        .payment-card {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(18, 25, 45, 0.75);
+            backdrop-filter: blur(14px);
+            border-radius: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(78, 159, 255, 0.1) inset;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* header gradient */
+        .card-header {
+            background: linear-gradient(135deg, #0A0F1C 0%, #131B2F 100%);
+            padding: 1.8rem 1.8rem 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .store-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(59, 130, 246, 0.2);
+            padding: 0.4rem 1.2rem;
+            border-radius: 100px;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(4px);
+            border: 0.5px solid rgba(59, 130, 246, 0.4);
+        }
+
+        .store-badge i {
+            color: #3b82f6;
+            font-size: 1rem;
+        }
+
+        .store-badge span {
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            background: linear-gradient(120deg, #b3e5ff, #6ea8fe);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .card-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #F9FAFB, #D1D5FF);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .subhead {
+            color: #9ca3af;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .subhead i {
+            font-size: 0.7rem;
+            color: #3b82f6;
+        }
+
+        /* body content */
+        .payment-body {
+            padding: 1.8rem;
+        }
+
+        /* section judul kecil */
+        .payment-method-title {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 1.2rem;
+            border-left: 3px solid #3b82f6;
+            padding-left: 0.9rem;
+        }
+
+        .payment-method-title h3 {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #e5e7eb;
+        }
+
+        .payment-method-title span {
+            font-size: 0.7rem;
+            background: rgba(59,130,246,0.3);
+            padding: 0.15rem 0.6rem;
+            border-radius: 20px;
+            color: #90cdf4;
+        }
+
+        /* kartu metode (DANA & GOPAY) */
+        .method-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .method-item {
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 1.8rem;
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            transition: all 0.2s;
+            backdrop-filter: blur(4px);
+            overflow: hidden;
+        }
+
+        .method-item:hover {
+            border-color: rgba(59, 130, 246, 0.6);
+            background: rgba(20, 30, 55, 0.8);
+            box-shadow: 0 8px 20px -12px #3b82f620;
+        }
+
+        .method-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.4rem 0.6rem 1.4rem;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .method-name {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .method-name i {
+            font-size: 1.8rem;
+        }
+
+        .dana-icon {
+            color: #2A9D8F;
+            text-shadow: 0 0 5px rgba(42,157,143,0.4);
+        }
+
+        .gopay-icon {
+            color: #00A9A7;
+            text-shadow: 0 0 5px rgba(0,169,167,0.4);
+        }
+
+        .method-name h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #f1f5f9;
+        }
+
+        .badge-prioritas {
+            background: rgba(255,215,0,0.15);
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #FFD966;
+            border: 0.5px solid rgba(255,200,0,0.4);
+        }
+
+        .info-detail {
+            padding: 0.5rem 1.4rem 1.2rem 1.4rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.8rem;
+        }
+
+        .nomor-box {
+            background: rgba(0,0,0,0.4);
+            padding: 0.45rem 0.9rem;
+            border-radius: 2rem;
+            font-family: monospace;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            color: #cbd5e6;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 0.5px solid #2d3a5e;
+        }
+
+        .nomor-box i {
+            font-size: 0.8rem;
+            color: #5f9eff;
+        }
+
+        .atas-nama {
+            background: rgba(59,130,246,0.2);
+            padding: 0.35rem 0.9rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #b9d0ff;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid #3b82f6;
+            color: #3b82f6;
+            padding: 0.35rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            backdrop-filter: blur(4px);
+        }
+
+        .copy-btn:hover {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+            box-shadow: 0 0 8px #3b82f680;
+        }
+
+        /* catatan kecil */
+        .note-box {
+            margin-top: 1rem;
+            background: rgba(0,0,0,0.35);
+            border-radius: 1.2rem;
+            padding: 1rem 1.2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .note-box p {
+            font-size: 0.75rem;
+            color: #9aa8bf;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .note-box i {
+            font-size: 1rem;
+            color: #fbbf24;
+        }
+
+        .total-hint {
+            background: linear-gradient(90deg, #1E2A47, #0F172A);
+            border-radius: 1.5rem;
+            margin-top: 1.5rem;
+            padding: 0.9rem;
+            text-align: center;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: #a5b4fc;
+        }
+
+        .footer-note {
+            text-align: center;
+            padding: 1rem 1.5rem 1.3rem;
+            font-size: 0.7rem;
+            color: #6b7280;
+            border-top: 1px solid rgba(59,130,246,0.2);
+            background: rgba(0,0,0,0.2);
+        }
+
+        button {
+            background: none;
+            border: none;
+        }
+
+        /* animasi notifikasi copy */
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: #1e293bdd;
+            backdrop-filter: blur(10px);
+            padding: 0.7rem 1.4rem;
+            border-radius: 60px;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid #3b82f6;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: opacity 0.2s, transform 0.2s;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="payment-card">
+    <div class="card-header">
+        <div class="store-badge">
+            <i class="fas fa-store"></i>
+            <span>OFFICIAL PAYMENT GATEWAY</span>
+        </div>
+        <h1>KYYZ.STORE</h1>
+        <div class="subhead">
+            <i class="fas fa-bolt"></i>
+            <span>Bayar cepat • Terpercaya • 24 Jam</span>
+        </div>
+    </div>
+
+    <div class="payment-body">
+        <div class="payment-method-title">
+            <h3>Metode Pembayaran</h3>
+            <span>Pilih & transfer</span>
+        </div>
+
+        <div class="method-grid">
+            <!-- DANA -->
+            <div class="method-item" id="dana-card">
+                <div class="method-header">
+                    <div class="method-name">
+                        <i class="fas fa-wallet dana-icon"></i>
+                        <h2>DANA</h2>
+                    </div>
+                    <div class="badge-prioritas"><i class="fas fa-check-circle"></i> Aktif</div>
+                </div>
+                <div class="info-detail">
+                    <div class="nomor-box">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span id="dana-number">0882016750702</span>
+                    </div>
+                    <div class="atas-nama">
+                        <i class="far fa-user"></i> Kyyz.Str
+                    </div>
+                    <button class="copy-btn" data-copy="dana-number" data-value="0882016750702">
+                        <i class="far fa-copy"></i> Salin No.
+                    </button>
+                </div>
+            </div>
+
+            <!-- GOPAY -->
+            <div class="method-item" id="gopay-card">
+                <div class="method-header">
+                    <div class="method-name">
+                        <i class="fab fa-cc-visa gopay-icon"></i>
+                        <h2>GoPay</h2>
+                    </div>
+                    <div class="badge-prioritas"><i class="fas fa-check-circle"></i> Premium</div>
+                </div>
+                <div class="info-detail">
+                    <div class="nomor-box">
+                        <i class="fas fa-phone-alt"></i>
+                        <span id="gopay-number">089682270256</span>
+                    </div>
+                    <div class="atas-nama">
+                        <i class="far fa-building"></i> KYYZ STORE
+                    </div>
+                    <button class="copy-btn" data-copy="gopay-number" data-value="089682270256">
+                        <i class="far fa-copy"></i> Salin No.
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- catatan penting pembayaran -->
+        <div class="note-box">
+            <p>
+                <i class="fas fa-shield-alt"></i>
+                <span>Pastikan nominal transfer sesuai total belanja. Konfirmasi setelah transfer melalui WhatsApp / DM instagram. Terima kasih sudah berbelanja di Kyyz.Store!</span>
+            </p>
+        </div>
+
+        <div class="total-hint">
+            <i class="fas fa-lightbulb"></i> Tips: Salin nomor dengan mudah klik tombol salin
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <i class="fas fa-lock"></i> Payment Gateway Aman • Transaksi dijamin
+    </div>
+</div>
+
+<!-- toast notifikasi -->
+<div id="copyToast" class="toast-msg">
+    <i class="fas fa-check-circle" style="color: #4ade80;"></i> <span id="toastText">Nomor tersalin!</span>
+</div>
+
+<script>
+    // ambil semua tombol copy
+    const copyButtons = document.querySelectorAll('.copy-btn');
+    const toastEl = document.getElementById('copyToast');
+    const toastTextSpan = document.getElementById('toastText');
+
+    // fungsi show toast
+    function showToast(message, isError = false) {
+        toastTextSpan.innerHTML = message;
+        if(isError) {
+            toastEl.style.borderColor = "#f97316";
+            toastEl.querySelector('i').style.color = "#f97316";
+        } else {
+            toastEl.style.borderColor = "#3b82f6";
+            toastEl.querySelector('i').style.color = "#4ade80";
+        }
+        toastEl.classList.add('show');
+        setTimeout(() => {
+            toastEl.classList.remove('show');
+        }, 2200);
+    }
+
+    // fungsi untuk menyalin teks ke clipboard
+    async function copyToClipboard(text, friendlyName) {
+        try {
+            await navigator.clipboard.writeText(text);
+            showToast(`✅ ${friendlyName} tersalin: ${text}`);
+            // efek visual tambahan pada tombol yg di klik
+        } catch (err) {
+            console.error('Gagal copy: ', err);
+            // fallback untuk browser lama
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast(`📋 ${friendlyName} disalin (manual): ${text}`);
+        }
+    }
+
+    // tambahkan event listener untuk setiap tombol copy
+    copyButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = btn.getAttribute('data-copy'); // dana-number atau gopay-number
+            const rawValue = btn.getAttribute('data-value'); // nomor asli
+            let friendlyName = "";
+            if (targetId === 'dana-number') {
+                friendlyName = "Nomor DANA";
+            } else if (targetId === 'gopay-number') {
+                friendlyName = "Nomor GoPay";
+            } else {
+                friendlyName = "Nomor";
+            }
+            // efek animasi pada tombol
+            const originalHtml = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Menyalin...';
+            btn.disabled = true;
+            copyToClipboard(rawValue, friendlyName).finally(() => {
+                setTimeout(() => {
+                    btn.innerHTML = originalHtml;
+                    btn.disabled = false;
+                }, 400);
+            });
+        });
+    });
+
+    // untuk tambahan user experience, ketika klik area nomor juga bisa copy? (opsi ekstra)
+    const danaNumberSpan = document.getElementById('dana-number');
+    const gopayNumberSpan = document.getElementById('gopay-number');
+    
+    if(danaNumberSpan) {
+        danaNumberSpan.style.cursor = "pointer";
+        danaNumberSpan.addEventListener('click', () => {
+            copyToClipboard("0882016750702", "Nomor DANA");
+        });
+        danaNumberSpan.title = "Klik untuk salin nomor";
+    }
+    if(gopayNumberSpan) {
+        gopayNumberSpan.style.cursor = "pointer";
+        gopayNumberSpan.addEventListener('click', () => {
+            copyToClipboard("089682270256", "Nomor GoPay");
+        });
+        gopayNumberSpan.title = "Klik untuk salin nomor";
+    }
+
+    // efek tambahan hover pada method-item (micro)
+    const methodItems = document.querySelectorAll('.method-item');
+    methodItems.forEach(item => {
+        item.addEventListener('mouseenter', () => {
+            item.style.transition = "all 0.2s";
+        });
+    });
+    
+    // animasi saat load (flash subtle)
+    document.body.style.opacity = "0";
+    document.body.style.transition = "opacity 0.2s";
+    window.addEventListener('DOMContentLoaded', () => {
+        document.body.style.opacity = "1";
+    });
+    // menyelesaikan style awal
+    document.body.style.opacity = "1";
+    
+    // Menampilkan watermark atau pesan bahwa halaman siap
+    console.log("Kyyz.Store Payment siap | Dana & GoPay aktif");
+</script>
+</body>
+</html>
